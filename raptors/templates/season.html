@@ -109,6 +109,23 @@
   </section>
   {% endif %}
 
+  {% if other_reports %}
+  <section aria-labelledby="other-reports">
+    <div class="head"><h2 id="other-reports">Additional game reports</h2></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th class="l">Date</th><th class="l">Game</th><th class="l">Report</th></tr></thead>
+        <tbody>
+          {% for g in other_reports %}
+          <tr><td class="l dim">{{ g.date }}</td><td class="l">{{ g.matchup }}</td>
+              <td class="l"><a href="{{ g.href }}">Open</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
   {% if upcoming or milestones %}
   <section aria-labelledby="next">
     <div class="head"><p class="eyebrow">Schedule</p><h2 id="next">Coming up</h2></div>

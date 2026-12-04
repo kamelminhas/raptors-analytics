@@ -74,7 +74,8 @@ raptors/
   report.py             assembles the reports
   templates/            the HTML pages
 notes/2026-27/          YOUR analysis, one markdown file per game
-reports/                the generated site: open reports/index.html
+docs/                   the generated site: open docs/index.html
+reports/                earlier report exports
 data/                   downloaded data (safe to delete; it re-downloads)
 ```
 
@@ -89,18 +90,14 @@ One difference to know about: this project's free-throw factor is **made** free 
 
 ## Put it online (optional, recommended)
 
-The `reports/` folder is a complete static website. To publish it free with GitHub Pages:
+GitHub Pages serves the generated site in `docs/` from `main`. Check this under Settings → Pages → "Deploy from a branch".
 
-1. In `config.py`, change `REPORTS_DIR = ROOT / "reports"` to `REPORTS_DIR = ROOT / "docs"` (GitHub Pages can publish a folder named `docs`), then run `python run.py rebuild`.
-2. Push the project to a public GitHub repository.
-3. On GitHub: Settings → Pages → "Deploy from a branch" → branch `main`, folder `/docs`.
-
-You get a public URL with every game report, which is the link to put on your résumé.
+Run `python run.py game` for the latest report or `python run.py rebuild` to generate every report for the selected season. Review the generated files in `docs/`, then commit and push the approved updates. Once Pages finishes deploying, open the live season tracker and check that it links to the new reports.
 
 ## If something goes wrong
 
 - **"Missing a package"**: run `python -m pip install -r requirements.txt` again.
 - **"Game … isn't final yet"**: the game is still on, or ESPN hasn't marked it final. Try again in 15 minutes.
 - **ESPN not reachable**: reports still build from the archive's copy, usually by the next morning.
-- **Charts don't show**: each report folder has its own copy of the charting library (`vega-bundle.js`, next to the pages; Safari only loads files from a page's own folder). If it's missing, re-run the command that built the page. The PNGs in `reports/<season>/img/` always work.
+- **Charts don't show**: each report folder has its own copy of the charting library (`vega-bundle.js`, next to the pages; Safari only loads files from a page's own folder). If it's missing, re-run the command that built the page. The PNGs are in `docs/<season>/img/`.
 - **PNG charts use a plain font**: setup couldn't download the Barlow font. Download it from Google Fonts and put the `.ttf` files in `assets/fonts/`.

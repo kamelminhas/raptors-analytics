@@ -377,7 +377,14 @@ def fetch_game_json(game_id, refresh: bool = False) -> dict:
         if r.status_code != 200:
             problems.append(f"{source}: HTTP {r.status_code}")
             continue
-        j = r.json()
+        try:
+            j = r.json()
+        except ValueError:
+            problems.append(f"{source}: invalid JSON")
+            continue
+        if not isinstance(j, dict):
+            problems.append(f"{source}: unexpected response")
+            continue
         if not _is_final(j):
             problems.append(f"{source}: game isn't final yet")
             continue

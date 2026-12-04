@@ -46,7 +46,7 @@ def load_workbench(season: int, refresh: bool = False) -> Workbench:
     tg = M.team_games(s.team_box, s.player_box, s.pbp)
     tg_prev = M.team_games(prev.team_box, prev.player_box, prev.pbp)
     parts = [x[M.counts_in_standings(x)] for x in (tg_prev, tg) if len(x)]
-    both = pd.concat(parts, ignore_index=True)
+    both = pd.concat(parts, ignore_index=True) if parts else tg
     names = {**dict(zip(prev.player_box["athlete_id"].astype(int), prev.player_box["name"])),
              **dict(zip(s.player_box["athlete_id"].astype(int), s.player_box["name"]))}
     return Workbench(season=s, prev=prev, tg=tg, tg_prev=tg_prev,
@@ -161,7 +161,7 @@ def _player_baselines(wb: Workbench, ids, before: str) -> dict:
 # the game report
 # ---------------------------------------------------------------------------
 def build_game_report(wb: Workbench, game_id: int, fragment: bool = False, out_path: Path | None = None,
-                      title: str | None = None) -> Path:
+                      title: str | None = None, report_slugs: list[str] | None = None) -> Path:
     s, team = wb.season, config.TEAM
     rows = wb.tg[(wb.tg["game_id"] == game_id) & (wb.tg["team_abbr"] == team)]
     if not len(rows):
@@ -333,7 +333,7 @@ def build_game_report(wb: Workbench, game_id: int, fragment: bool = False, out_p
         notes_html=notes_html, notes_rel=notes_path.relative_to(config.ROOT).as_posix(),
         specs=specs, pngs=[p.name for p in pngs if p], img_rel=rel_img.as_posix() if rel_img else None,
         generated=datetime.now().strftime("%Y-%m-%d %H:%M"), game_id=game_id,
-        nav=_nav_links(s.season, slug) if out_path is None else {},
+        nav=_nav_links(s.season, slug, report_slugs) if out_path is None else {},
         js=_chart_js(fragment, None if fragment else out.parent), title_override=title,
     )
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -414,10 +414,9 @@ def _notes(path: Path, team, opp, gdate, game_id, questions) -> str | None:
     return md.markdown(text, extensions=["extra", "sane_lists"])
 
 
-def _nav_links(season: int, slug: str) -> dict:
-    files = sorted(p.stem for p in (season_dir(season) / "games").glob("*.html"))
-    if slug not in files:
-        files = sorted(files + [slug])
+def _nav_links(season: int, slug: str, report_slugs: list[str] | None = None) -> dict:
+    existing = {p.stem for p in (season_dir(season) / "games").glob("*.html")}
+    files = sorted(existing | set(report_slugs or []) | {slug})
     i = files.index(slug)
     return {"prev": files[i - 1] if i > 0 else None, "next": files[i + 1] if i + 1 < len(files) else None}
 
@@ -469,7 +468,9 @@ def build_season_page(wb: Workbench, fragment: bool = False, out_path: Path | No
         ctx["hca"] = ts.attrs.get("hca", 0.0)
         # players
         pg = wb.pg[(wb.pg["team_abbr"] == team) & (wb.pg["season_type"] == D.REGULAR)]
-        summ = M.player_summary(pg).sort_values("min", ascending=False)
+        summ = M.player_summary(pg)
+        if len(summ):
+            summ = summ.sort_values("min", ascending=False)
         last_ids = tt.sort_values("game_date").tail(10)["game_id"]
         last = M.player_summary(pg[pg["game_id"].isin(last_ids)])
         players = []
@@ -493,6 +494,18 @@ def build_season_page(wb: Workbench, fragment: bool = False, out_path: Path | No
         ctx["questions"] = I.season_questions(r, gp)
         ctx["gp"] = gp
         ctx["last_date"] = long_date(tt["game_date"].max())
+
+    # Link saved reports even when the current data feed omits those games.
+    if out_path is None and not fragment:
+        regular_slugs = {slug_for(g) for _, g in tt.iterrows()}
+        other_reports = []
+        for path in sorted((out.parent / "games").glob("*.html"), reverse=True):
+            match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(vs|at)-([A-Z0-9]+)", path.stem)
+            if match and path.stem not in regular_slugs and path.is_file():
+                played, location, opp = match.groups()
+                other_reports.append({"date": short_date(played), "matchup": f"{location} {opp}",
+                                      "href": f"games/{path.name}"})
+        ctx["other_reports"] = other_reports
 
     # upcoming games + milestones
     if len(sched):

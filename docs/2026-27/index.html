@@ -177,12 +177,327 @@ footer.foot p { margin: 0; max-width: 90ch; }
     <p class="eyebrow">Toronto Raptors · Season tracker</p>
     <h1>2026-27 season</h1>
     <div class="facts-row">
-<span>Season opener: <b>Wednesday, October 21, 2026, vs CHI</b></span>      <span>Updated 2026-10-15 14:02</span>
+<span>Through game 21 · Wednesday, December 2, 2026</span>      <span>Updated 2026-12-04 16:36</span>
     </div>
   </header>
 
-  <section>
-    <div class="callout">No regular-season games yet. After each game, run <code>python run.py game</code>; this page updates itself.</div>
+  <section aria-labelledby="glance">
+    <div class="head"><p class="eyebrow">At a glance</p><h2 id="glance">Where they stand</h2></div>
+    <div class="tiles">
+      <div class="tile"><span class="label">Record</span><span class="value">8-13</span><span class="note">21st in the NBA by win %</span></div>
+      <div class="tile"><span class="label">Net rating</span><span class="value">+0.9</span><span class="note">14th · points per 100 possessions</span></div>
+      <div class="tile"><span class="label">Offense</span><span class="value">115.9</span><span class="note">10th · points scored per 100</span></div>
+      <div class="tile"><span class="label">Defense</span><span class="value">114.9</span><span class="note">17th · points allowed per 100</span></div>
+      <div class="tile"><span class="label">Pythagorean record</span><span class="value">11-10</span><span class="note">-3.1 wins vs expected</span></div>
+      <div class="tile"><span class="label">SRS</span><span class="value">+1.1</span><span class="note">14th · schedule-adjusted margin</span></div>
+    </div>
+    <p class="small">Pythagorean record: the record a team "should" have from its points scored and allowed (exponent 14). SRS (Simple Rating System): average margin adjusted for opponent strength, solved by least squares over every game this season; it also estimates home-court advantage, currently 1.4 points.</p>
+  </section>
+
+  <section aria-labelledby="form">
+    <div class="head"><p class="eyebrow">Form</p><h2 id="form">Game by game</h2>
+      <p class="lede">Single games are noisy; the 10-game line shows the trend. Hover a bar for the result.</p></div>
+    <div class="plate"><div class="chart" data-spec="rolling" role="img" aria-label="Net rating by game with a 10-game rolling line"></div></div>
+  </section>
+
+  <section aria-labelledby="league">
+    <div class="head"><p class="eyebrow">League context</p><h2 id="league">Offense vs defense</h2>
+      <p class="lede">Every team's points scored and allowed per 100 possessions. Up and to the right is better; the lines are league averages.</p></div>
+    <div class="split wide-left">
+      <div class="plate"><div class="chart" data-spec="league" role="img" aria-label="Offensive vs defensive rating for all 30 teams"></div></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th class="l">Four factors</th><th>TOR</th><th>NBA rank</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="3" class="l">Offense</td></tr>
+            <tr><td class="l">Shooting (eFG%)</td><td class="strong">53.0%</td><td><span class="rank bottom">23 of 30</span></td></tr>
+            <tr><td class="l">Turnovers (TOV%)</td><td class="strong">11.9%</td><td><span class="rank top">4 of 30</span></td></tr>
+            <tr><td class="l">Off. rebounding (ORB%)</td><td class="strong">29.8%</td><td><span class="rank top">4 of 30</span></td></tr>
+            <tr><td class="l">Free throws (FT/FGA)</td><td class="strong">0.199</td><td><span class="rank ">20 of 30</span></td></tr>
+            <tr class="group"><td colspan="3" class="l">Defense</td></tr>
+            <tr><td class="l">Opp. shooting (eFG%)</td><td class="strong">55.7%</td><td><span class="rank bottom">27 of 30</span></td></tr>
+            <tr><td class="l">Forced turnovers (TOV%)</td><td class="strong">15.9%</td><td><span class="rank top">1 of 30</span></td></tr>
+            <tr><td class="l">Def. rebounding (DRB%)</td><td class="strong">73.2%</td><td><span class="rank ">12 of 30</span></td></tr>
+            <tr><td class="l">Opp. free throws (FT/FGA)</td><td class="strong">0.282</td><td><span class="rank bottom">30 of 30</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="roster">
+    <div class="head"><p class="eyebrow">Roster</p><h2 id="roster">Players</h2>
+      <p class="lede">Per-game averages, regular season. The last two columns compare each player's last 10 team games with his season: a quick way to spot role changes (minutes) and hot or cold stretches (TS%).</p></div>
+    <div class="table-wrap">
+      <table class="data sticky">
+        <thead><tr><th class="l">Player</th><th>GP</th><th>GS</th><th>MPG</th><th>PTS</th><th>REB</th><th>AST</th><th>TS%</th><th>3P%</th><th>USG%</th><th>GmSc</th><th>+/−</th><th>L10 MPG</th><th>L10 TS%</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="l player">Ja&#39;Kobe Walter</td><td>21</td><td class="dim">19</td><td>31.1</td>
+            <td class="strong">11.6</td><td>3.8</td><td>2.0</td>
+            <td>53.8</td>
+            <td>33.8</td>
+            <td>16.4</td><td>8.3</td>
+            <td class="neg">-1.0</td>
+            <td class="dim">32.2</td>
+            <td class="dim">53.1</td>
+          </tr>
+          <tr>
+            <td class="l player">Immanuel Quickley</td><td>18</td><td class="dim">18</td><td>32.5</td>
+            <td class="strong">17.7</td><td>3.7</td><td>7.1</td>
+            <td>55.7</td>
+            <td>35.8</td>
+            <td>23.0</td><td>14.8</td>
+            <td class="pos">+1.8</td>
+            <td class="dim">33.7</td>
+            <td class="dim">57.9</td>
+          </tr>
+          <tr>
+            <td class="l player">Scottie Barnes</td><td>15</td><td class="dim">15</td><td>34.9</td>
+            <td class="strong">27.5</td><td>6.6</td><td>5.2</td>
+            <td>56.5</td>
+            <td>30.9</td>
+            <td>33.4</td><td>20.8</td>
+            <td class="pos">+1.3</td>
+            <td class="dim">36.7</td>
+            <td class="pos">60.6</td>
+          </tr>
+          <tr>
+            <td class="l player">Jamal Shead</td><td>21</td><td class="dim">3</td><td>23.4</td>
+            <td class="strong">8.3</td><td>1.8</td><td>6.3</td>
+            <td>49.8</td>
+            <td>31.4</td>
+            <td>18.6</td><td>7.4</td>
+            <td class="neg">-2.1</td>
+            <td class="dim">22.7</td>
+            <td class="dim">51.9</td>
+          </tr>
+          <tr>
+            <td class="l player">Jakob Poeltl</td><td>19</td><td class="dim">16</td><td>25.4</td>
+            <td class="strong">9.5</td><td>7.3</td><td>2.1</td>
+            <td>61.0</td>
+            <td>–</td>
+            <td>15.6</td><td>9.4</td>
+            <td class="pos">+0.8</td>
+            <td class="dim">26.9</td>
+            <td class="dim">58.8</td>
+          </tr>
+          <tr>
+            <td class="l player">RJ Barrett</td><td>14</td><td class="dim">14</td><td>34.1</td>
+            <td class="strong">20.9</td><td>6.4</td><td>4.3</td>
+            <td>53.8</td>
+            <td>28.4</td>
+            <td>26.5</td><td>14.7</td>
+            <td class="neg">-1.9</td>
+            <td class="pos">37.7</td>
+            <td class="pos">63.9</td>
+          </tr>
+          <tr>
+            <td class="l player">Collin Murray-Boyles</td><td>18</td><td class="dim">8</td><td>23.9</td>
+            <td class="strong">9.9</td><td>5.1</td><td>1.6</td>
+            <td>55.0</td>
+            <td>25.8</td>
+            <td>19.2</td><td>8.2</td>
+            <td class="pos">+1.8</td>
+            <td class="dim">26.4</td>
+            <td class="dim">55.2</td>
+          </tr>
+          <tr>
+            <td class="l player">Jamison Battle</td><td>21</td><td class="dim">2</td><td>19.6</td>
+            <td class="strong">8.8</td><td>2.5</td><td>0.3</td>
+            <td>63.3</td>
+            <td>41.2</td>
+            <td>16.2</td><td>6.0</td>
+            <td class="pos">+0.3</td>
+            <td class="dim">20.5</td>
+            <td class="dim">59.9</td>
+          </tr>
+          <tr>
+            <td class="l player">Allen Graves</td><td>21</td><td class="dim">6</td><td>19.5</td>
+            <td class="strong">7.1</td><td>3.9</td><td>0.9</td>
+            <td>59.2</td>
+            <td>36.7</td>
+            <td>14.1</td><td>6.7</td>
+            <td class="pos">+3.6</td>
+            <td class="pos">25.9</td>
+            <td class="dim">62.3</td>
+          </tr>
+          <tr>
+            <td class="l player">Alijah Martin</td><td>19</td><td class="dim">0</td><td>12.6</td>
+            <td class="strong">4.8</td><td>1.8</td><td>0.8</td>
+            <td>67.2</td>
+            <td>46.7</td>
+            <td>15.1</td><td>3.5</td>
+            <td class="pos">+0.1</td>
+            <td class="dim">13.7</td>
+            <td class="neg">45.2</td>
+          </tr>
+          <tr>
+            <td class="l player">Trayce Jackson-Davis</td><td>15</td><td class="dim">1</td><td>8.7</td>
+            <td class="strong">3.3</td><td>2.9</td><td>0.5</td>
+            <td>65.0</td>
+            <td>–</td>
+            <td>13.3</td><td>4.4</td>
+            <td class="neg">-0.9</td>
+            <td class="dim">10.7</td>
+            <td class="neg">56.7</td>
+          </tr>
+          <tr>
+            <td class="l player">Kyle Anderson</td><td>11</td><td class="dim">1</td><td>7.5</td>
+            <td class="strong">1.5</td><td>1.3</td><td>1.5</td>
+            <td>36.8</td>
+            <td>–</td>
+            <td>13.6</td><td>1.7</td>
+            <td class="">+0.0</td>
+            <td class="dim">6.3</td>
+            <td class="neg">17.0</td>
+          </tr>
+          <tr>
+            <td class="l player">Jaden Bradley</td><td>10</td><td class="dim">0</td><td>5.6</td>
+            <td class="strong">1.8</td><td>0.6</td><td>0.9</td>
+            <td>57.7</td>
+            <td>–</td>
+            <td>15.7</td><td>1.5</td>
+            <td class="pos">+1.9</td>
+<td class="dim">–</td><td class="dim">–</td>          </tr>
+          <tr>
+            <td class="l player">Kawhi Leonard</td><td>2</td><td class="dim">2</td><td>26.0</td>
+            <td class="strong">19.5</td><td>7.5</td><td>1.5</td>
+            <td>46.6</td>
+            <td>28.6</td>
+            <td>33.5</td><td>13.5</td>
+            <td class="pos">+3.5</td>
+<td class="dim">–</td><td class="dim">–</td>          </tr>
+          <tr>
+            <td class="l player">Malachi Smith</td><td>5</td><td class="dim">0</td><td>6.4</td>
+            <td class="strong">2.4</td><td>0.8</td><td>0.8</td>
+            <td>55.1</td>
+            <td>–</td>
+            <td>16.5</td><td>1.8</td>
+            <td class="neg">-1.4</td>
+            <td class="dim">7.8</td>
+            <td class="dim">55.1</td>
+          </tr>
+          <tr>
+            <td class="l player">Nate Bittle</td><td>1</td><td class="dim">0</td><td>9.0</td>
+            <td class="strong">0.0</td><td>0.0</td><td>0.0</td>
+            <td>–</td>
+            <td>–</td>
+            <td>9.4</td><td>-2.5</td>
+            <td class="neg">-3.0</td>
+<td class="dim">–</td><td class="dim">–</td>          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="log">
+    <div class="head"><p class="eyebrow">Results</p><h2 id="log">Game log</h2></div>
+        <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th class="l">Date</th><th class="l">Game</th><th class="l">Result</th><th>Score</th><th>Net rating</th><th class="l">Report</th></tr></thead>
+        <tbody>
+          <tr><td class="l dim">Dec 2</td><td class="l">at SA</td><td class="l"><span class="wl L">L</span></td>
+            <td>109-120</td><td class="neg">-11.1</td>
+            <td class="l"><a href="games/2026-12-02-at-SA.html">Open</a></td></tr>
+          <tr><td class="l dim">Dec 1</td><td class="l">at HOU</td><td class="l"><span class="wl L">L</span></td>
+            <td>114-119</td><td class="neg">-5.1</td>
+            <td class="l"><a href="games/2026-12-01-at-HOU.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 29</td><td class="l">vs DEN</td><td class="l"><span class="wl W">W</span></td>
+            <td>118-105</td><td class="pos">+13.7</td>
+            <td class="l"><a href="games/2026-11-29-vs-DEN.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 27</td><td class="l">vs BKN</td><td class="l"><span class="wl W">W</span></td>
+            <td>124-100</td><td class="pos">+26.7</td>
+            <td class="l"><a href="games/2026-11-27-vs-BKN.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 23</td><td class="l">vs MIL</td><td class="l"><span class="wl L">L</span></td>
+            <td>111-116</td><td class="neg">-5.0</td>
+            <td class="l"><a href="games/2026-11-23-vs-MIL.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 20</td><td class="l">at DET</td><td class="l"><span class="wl W">W</span></td>
+            <td>105-102</td><td class="pos">+3.4</td>
+            <td class="l"><a href="games/2026-11-20-at-DET.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 18</td><td class="l">vs WSH</td><td class="l"><span class="wl L">L</span></td>
+            <td>99-103</td><td class="neg">-4.3</td>
+            <td class="l"><a href="games/2026-11-18-vs-WSH.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 17</td><td class="l">vs NY</td><td class="l"><span class="wl L">L</span></td>
+            <td>102-111</td><td class="neg">-10.7</td>
+            <td class="l"><a href="games/2026-11-17-vs-NY.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 15</td><td class="l">vs NY</td><td class="l"><span class="wl L">L</span></td>
+            <td>108-112</td><td class="neg">-3.9</td>
+            <td class="l"><a href="games/2026-11-15-vs-NY.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 12</td><td class="l">at PHI</td><td class="l"><span class="wl L">L</span></td>
+            <td>112-123</td><td class="neg">-11.4</td>
+            <td class="l"><a href="games/2026-11-12-at-PHI.html">Open</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more"><summary>All 21 games</summary>    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th class="l">Date</th><th class="l">Game</th><th class="l">Result</th><th>Score</th><th>Net rating</th><th class="l">Report</th></tr></thead>
+        <tbody>
+          <tr><td class="l dim">Nov 11</td><td class="l">vs BOS</td><td class="l"><span class="wl L">L</span></td>
+            <td>93-98</td><td class="neg">-5.4</td>
+            <td class="l"><a href="games/2026-11-11-vs-BOS.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 9</td><td class="l">vs MEM</td><td class="l"><span class="wl L">L</span></td>
+            <td>102-118</td><td class="neg">-17.5</td>
+            <td class="l"><a href="games/2026-11-09-vs-MEM.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 6</td><td class="l">at MIL</td><td class="l"><span class="wl W">W</span></td>
+            <td>121-107</td><td class="pos">+14.2</td>
+            <td class="l"><a href="games/2026-11-06-at-MIL.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 4</td><td class="l">at DEN</td><td class="l"><span class="wl L">L</span></td>
+            <td>109-128</td><td class="neg">-19.8</td>
+            <td class="l"><a href="games/2026-11-04-at-DEN.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 2</td><td class="l">at LAC</td><td class="l"><span class="wl W">W</span></td>
+            <td>125-118</td><td class="pos">+6.8</td>
+            <td class="l"><a href="games/2026-11-02-at-LAC.html">Open</a></td></tr>
+          <tr><td class="l dim">Nov 1</td><td class="l">at LAL</td><td class="l"><span class="wl L">L</span></td>
+            <td>125-131</td><td class="neg">-5.7</td>
+            <td class="l"><a href="games/2026-11-01-at-LAL.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 30</td><td class="l">vs ORL</td><td class="l"><span class="wl L">L</span></td>
+            <td>114-121</td><td class="neg">-7.9</td>
+            <td class="l"><a href="games/2026-10-30-vs-ORL.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 28</td><td class="l">vs ORL</td><td class="l"><span class="wl W">W</span></td>
+            <td>129-99</td><td class="pos">+29.2</td>
+            <td class="l"><a href="games/2026-10-28-vs-ORL.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 25</td><td class="l">at MIN</td><td class="l"><span class="wl L">L</span></td>
+            <td>94-117</td><td class="neg">-22.9</td>
+            <td class="l"><a href="games/2026-10-25-at-MIN.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 23</td><td class="l">at WSH</td><td class="l"><span class="wl W">W</span></td>
+            <td>112-102</td><td class="pos">+9.4</td>
+            <td class="l"><a href="games/2026-10-23-at-WSH.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 21</td><td class="l">vs CHI</td><td class="l"><span class="wl W">W</span></td>
+            <td>135-92</td><td class="pos">+39.6</td>
+            <td class="l"><a href="games/2026-10-21-vs-CHI.html">Open</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+</details>
+  </section>
+
+  <section aria-labelledby="sq">
+    <div class="head"><p class="eyebrow">Your turn</p><h2 id="sq">Questions for the season write-up</h2></div>
+    <div class="plate"><ol class="questions"><li>The Raptors have -3.1 more wins than their points scored and allowed predict (Pythagorean record). What explains the gap: close-game results, blowouts, or randomness? Teams usually drift back toward their Pythagorean record. How much would you expect them to?</li><li>Which of the four factors is this team&#39;s identity on offense, and on defense? Check the league ranks. Has that changed since last season, and why (roster, scheme)?</li><li>Pick one player whose last 10 games differ from his season numbers. Is it role (minutes, usage) or efficiency? How many more games would you need before you believed it?</li></ol></div>
+  </section>
+
+  <section aria-labelledby="other-reports">
+    <div class="head"><h2 id="other-reports">Additional game reports</h2></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th class="l">Date</th><th class="l">Game</th><th class="l">Report</th></tr></thead>
+        <tbody>
+          <tr><td class="l dim">Oct 16</td><td class="l">at DET</td>
+              <td class="l"><a href="games/2026-10-16-at-DET.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 15</td><td class="l">at NY</td>
+              <td class="l"><a href="games/2026-10-15-at-NY.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 13</td><td class="l">vs NY</td>
+              <td class="l"><a href="games/2026-10-13-vs-NY.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 10</td><td class="l">vs LAC</td>
+              <td class="l"><a href="games/2026-10-10-vs-LAC.html">Open</a></td></tr>
+          <tr><td class="l dim">Oct 3</td><td class="l">vs MIA</td>
+              <td class="l"><a href="games/2026-10-03-vs-MIA.html">Open</a></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section aria-labelledby="next">
@@ -191,22 +506,60 @@ footer.foot p { margin: 0; max-width: 90ch; }
       <div class="table-wrap">
         <table class="data">
           <thead><tr><th class="l">Date</th><th class="l">Game</th><th class="l">Note</th></tr></thead>
-          <tbody><tr><td class="l dim">Oct 15</td><td class="l strong">at NY</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Oct 16</td><td class="l strong">at DET</td><td class="l"><span class="pill">Back-to-back</span> <span class="dim"></span></td></tr><tr><td class="l dim">Oct 21</td><td class="l strong">vs CHI</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Oct 23</td><td class="l strong">at WSH</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Oct 25</td><td class="l strong">at MIN</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Oct 28</td><td class="l strong">vs ORL</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Oct 30</td><td class="l strong">vs ORL</td><td class="l"><span class="dim">NBA Cup - Group Play</span></td></tr><tr><td class="l dim">Nov 1</td><td class="l strong">at LAL</td><td class="l"><span class="dim"></span></td></tr></tbody>
+          <tbody><tr><td class="l dim">Dec 7</td><td class="l strong">vs CHA</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Dec 10</td><td class="l strong">at MIL</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Dec 13</td><td class="l strong">at OKC</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Dec 14</td><td class="l strong">at CHA</td><td class="l"><span class="pill">Back-to-back</span> <span class="dim"></span></td></tr><tr><td class="l dim">Dec 16</td><td class="l strong">vs SA</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Dec 18</td><td class="l strong">vs GS</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Dec 20</td><td class="l strong">vs HOU</td><td class="l"><span class="dim"></span></td></tr><tr><td class="l dim">Dec 22</td><td class="l strong">at WSH</td><td class="l"><span class="dim"></span></td></tr></tbody>
         </table>
       </div>
       <div class="table-wrap">
         <table class="data">
           <thead><tr><th class="l">Checkpoint</th><th>Game</th><th class="l">Date</th></tr></thead>
-          <tbody><tr><td class="l strong">Quarter mark</td><td>21</td><td class="l">Dec 3 · at SA</td></tr><tr><td class="l strong">Halfway</td><td>41</td><td class="l">Jan 17 · at CHI</td></tr><tr><td class="l strong">Three-quarter mark</td><td>62</td><td class="l">Mar 5 · vs POR</td></tr></tbody>
+          <tbody><tr><td class="l strong">Quarter mark</td><td>21</td><td class="l">Dec 2 · at SA</td></tr><tr><td class="l strong">Halfway</td><td>41</td><td class="l">Jan 13 · vs PHX</td></tr><tr><td class="l strong">Three-quarter mark</td><td>62</td><td class="l">Mar 2 · at MIA</td></tr></tbody>
         </table>
       </div>
-<p class="small">80 of 82 games are scheduled so far. The rest are set after NBA Cup group play, which shifts the game numbers after early December.</p>    </div>
+    </div>
   </section>
 
   <footer class="foot">
-    <p>Ratings use Basketball-Reference's possession estimate and count regular-season games only (the NBA Cup final is excluded, as in the standings).</p>
-    <p>Data: ESPN via sportsdataverse · Built 2026-10-15 14:02</p>
+<p>Charts to post: <a href="img/season/rolling.png">rolling.png</a> · <a href="img/season/league.png">league.png</a></p>    <p>Ratings use Basketball-Reference's possession estimate and count regular-season games only (the NBA Cup final is excluded, as in the standings).</p>
+    <p>Data: ESPN via sportsdataverse · Built 2026-12-04 16:36</p>
   </footer>
 </main>
+<script type="application/json" id="spec-rolling">{"light":{"config":{"view":{"continuousWidth":300,"continuousHeight":300,"stroke":null},"axis":{"labelColor":"#85848f","titleColor":"#55545c","gridColor":"#ebeaef","domainColor":"#c9c8d0","tickColor":"#c9c8d0","labelFontSize":11,"titleFontSize":11,"titleFontWeight":500,"gridWidth":1,"domainWidth":1,"labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titlePadding":8},"background":"#ffffff","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","legend":{"labelColor":"#55545c","titleColor":"#55545c","labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","labelFontSize":12,"symbolStrokeWidth":2},"padding":{"left":4,"right":12,"top":8,"bottom":4},"text":{"color":"#55545c","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","fontSize":11},"title":{"color":"#141417","subtitleColor":"#55545c","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","subtitleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","anchor":"start","fontSize":18,"fontWeight":600,"subtitleFontSize":12,"subtitlePadding":6,"offset":14}},"layer":[{"data":{"name":"data-ec984d218672496d7c49cceae0722ecf"},"mark":{"type":"rule","color":"#c9c8d0"},"encoding":{"y":{"field":"z","type":"quantitative"}}},{"data":{"name":"data-5ceea245b79f599a9dc7e834dec64408"},"mark":{"type":"bar","cornerRadius":1,"opacity":0.55,"size":8},"encoding":{"color":{"field":"series","legend":{"direction":"horizontal","orient":"top-left","symbolType":"stroke","title":null},"scale":{"domain":["Single game","Last 10 games"],"range":["#8b8a95","#CE1141"]},"type":"nominal"},"tooltip":[{"field":"game_no","title":"Game","type":"quantitative"},{"field":"game_date","title":"Date","type":"nominal"},{"field":"matchup","title":"Opponent","type":"nominal"},{"field":"result","title":"Result","type":"nominal"},{"field":"net_s","title":"Net rating","type":"nominal"},{"field":"roll_s","title":"Last 10","type":"nominal"}],"x":{"axis":{"domain":false,"grid":false,"labelFlush":true,"tickMinStep":1},"field":"game_no","scale":{"domain":[0.5,21.5],"nice":false},"title":"Game","type":"quantitative"},"y":{"axis":{"domain":false,"labelExpr":"(datum.value > 0 ? '+' : '') + format(datum.value, 'd')","tickCount":5,"ticks":false},"field":"net","scale":{"domain":[-40,40]},"title":"Net rating (points per 100 possessions)","type":"quantitative"}},"transform":[{"calculate":"'Single game'","as":"series"}]},{"data":{"name":"data-5ceea245b79f599a9dc7e834dec64408"},"mark":{"type":"line","interpolate":"monotone","strokeWidth":2.5},"encoding":{"color":{"field":"series","legend":{"direction":"horizontal","orient":"top-left","symbolType":"stroke","title":null},"scale":{"domain":["Single game","Last 10 games"],"range":["#8b8a95","#CE1141"]},"type":"nominal"},"tooltip":[{"field":"game_no","title":"Game","type":"quantitative"},{"field":"game_date","title":"Date","type":"nominal"},{"field":"matchup","title":"Opponent","type":"nominal"},{"field":"result","title":"Result","type":"nominal"},{"field":"net_s","title":"Net rating","type":"nominal"},{"field":"roll_s","title":"Last 10","type":"nominal"}],"x":{"field":"game_no","type":"quantitative"},"y":{"field":"roll_net","type":"quantitative"}},"transform":[{"calculate":"'Last 10 games'","as":"series"}]},{"data":{"name":"data-42d8a64093ba7a4b546355006e7240ed"},"mark":{"type":"point","color":"#CE1141","filled":true,"size":70,"stroke":"#ffffff","strokeWidth":2},"encoding":{"x":{"field":"game_no","type":"quantitative"},"y":{"field":"roll_net","type":"quantitative"}}},{"data":{"name":"data-42d8a64093ba7a4b546355006e7240ed"},"mark":{"type":"text","align":"left","color":"#141417","dx":8,"fontSize":12,"fontWeight":600},"encoding":{"text":{"field":"lbl","type":"nominal"},"x":{"field":"game_no","type":"quantitative"},"y":{"field":"roll_net","type":"quantitative"}}}],"height":240,"width":"container","$schema":"https://vega.github.io/schema/vega-lite/v6.4.1.json","datasets":{"data-ec984d218672496d7c49cceae0722ecf":[{"z":0}],"data-5ceea245b79f599a9dc7e834dec64408":[{"game_no":1,"game_date":"2026-10-21","opp_abbr":"CHI","home_away":"home","win":true,"pts":135,"opp_pts":92,"net":39.604135762835696,"roll_net":39.604135762835696,"matchup":"vs CHI","result":"W 135-92","net_s":"+39.6","roll_s":"+39.6"},{"game_no":2,"game_date":"2026-10-23","opp_abbr":"WSH","home_away":"away","win":true,"pts":112,"opp_pts":102,"net":9.40419000136761,"roll_net":24.661474794889855,"matchup":"at WSH","result":"W 112-102","net_s":"+9.4","roll_s":"+24.7"},{"game_no":3,"game_date":"2026-10-25","opp_abbr":"MIN","home_away":"away","win":false,"pts":94,"opp_pts":117,"net":-22.934082818158032,"roll_net":9.517841396162666,"matchup":"at MIN","result":"L 94-117","net_s":"-22.9","roll_s":"+9.5"},{"game_no":4,"game_date":"2026-10-28","opp_abbr":"ORL","home_away":"home","win":true,"pts":129,"opp_pts":99,"net":29.161983902444007,"roll_net":14.351623123329318,"matchup":"vs ORL","result":"W 129-99","net_s":"+29.2","roll_s":"+14.4"},{"game_no":5,"game_date":"2026-10-30","opp_abbr":"ORL","home_away":"home","win":false,"pts":114,"opp_pts":121,"net":-7.906897030594166,"roll_net":10.46187225021464,"matchup":"vs ORL","result":"L 114-121","net_s":"-7.9","roll_s":"+10.5"},{"game_no":6,"game_date":"2026-11-01","opp_abbr":"LAL","home_away":"away","win":false,"pts":125,"opp_pts":131,"net":-5.661216661106096,"roll_net":7.672395023410957,"matchup":"at LAL","result":"L 125-131","net_s":"-5.7","roll_s":"+7.7"},{"game_no":7,"game_date":"2026-11-02","opp_abbr":"LAC","home_away":"away","win":true,"pts":125,"opp_pts":118,"net":6.841553056381954,"roll_net":7.553485832208125,"matchup":"at LAC","result":"W 125-118","net_s":"+6.8","roll_s":"+7.6"},{"game_no":8,"game_date":"2026-11-04","opp_abbr":"DEN","home_away":"away","win":false,"pts":109,"opp_pts":128,"net":-19.82625935877705,"roll_net":4.317074475630392,"matchup":"at DEN","result":"L 109-128","net_s":"-19.8","roll_s":"+4.3"},{"game_no":9,"game_date":"2026-11-06","opp_abbr":"MIL","home_away":"away","win":true,"pts":121,"opp_pts":107,"net":14.168043637210644,"roll_net":5.387290422218626,"matchup":"at MIL","result":"W 121-107","net_s":"+14.2","roll_s":"+5.4"},{"game_no":10,"game_date":"2026-11-09","opp_abbr":"MEM","home_away":"home","win":false,"pts":102,"opp_pts":118,"net":-17.518994849173538,"roll_net":3.297106512883545,"matchup":"vs MEM","result":"L 102-118","net_s":"-17.5","roll_s":"+3.3"},{"game_no":11,"game_date":"2026-11-11","opp_abbr":"BOS","home_away":"home","win":false,"pts":93,"opp_pts":98,"net":-5.416977014308117,"roll_net":-1.523452842976397,"matchup":"vs BOS","result":"L 93-98","net_s":"-5.4","roll_s":"-1.5"},{"game_no":12,"game_date":"2026-11-12","opp_abbr":"PHI","home_away":"away","win":false,"pts":112,"opp_pts":123,"net":-11.40509410677798,"roll_net":-3.693375861064766,"matchup":"at PHI","result":"L 112-123","net_s":"-11.4","roll_s":"-3.7"},{"game_no":13,"game_date":"2026-11-15","opp_abbr":"NY","home_away":"home","win":false,"pts":108,"opp_pts":112,"net":-3.87592838768893,"roll_net":-1.7388961877356621,"matchup":"vs NY","result":"L 108-112","net_s":"-3.9","roll_s":"-1.7"},{"game_no":14,"game_date":"2026-11-17","opp_abbr":"NY","home_away":"home","win":false,"pts":102,"opp_pts":111,"net":-10.69361071210777,"roll_net":-5.83990063494565,"matchup":"vs NY","result":"L 102-111","net_s":"-10.7","roll_s":"-5.8"},{"game_no":15,"game_date":"2026-11-18","opp_abbr":"WSH","home_away":"home","win":false,"pts":99,"opp_pts":103,"net":-4.329517739657746,"roll_net":-5.504896864588844,"matchup":"vs WSH","result":"L 99-103","net_s":"-4.3","roll_s":"-5.5"},{"game_no":16,"game_date":"2026-11-20","opp_abbr":"DET","home_away":"away","win":true,"pts":105,"opp_pts":102,"net":3.4308943371183034,"roll_net":-4.659853780694846,"matchup":"at DET","result":"W 105-102","net_s":"+3.4","roll_s":"-4.7"},{"game_no":17,"game_date":"2026-11-23","opp_abbr":"MIL","home_away":"home","win":false,"pts":111,"opp_pts":116,"net":-5.040056603712628,"roll_net":-5.950325904895749,"matchup":"vs MIL","result":"L 111-116","net_s":"-5.0","roll_s":"-6.0"},{"game_no":18,"game_date":"2026-11-27","opp_abbr":"BKN","home_away":"home","win":true,"pts":124,"opp_pts":100,"net":26.651484928536846,"roll_net":-1.3898634429758374,"matchup":"vs BKN","result":"W 124-100","net_s":"+26.7","roll_s":"-1.4"},{"game_no":19,"game_date":"2026-11-29","opp_abbr":"DEN","home_away":"home","win":true,"pts":118,"opp_pts":105,"net":13.695659388423891,"roll_net":-1.5030323424496856,"matchup":"vs DEN","result":"W 118-105","net_s":"+13.7","roll_s":"-1.5"},{"game_no":20,"game_date":"2026-12-01","opp_abbr":"HOU","home_away":"away","win":false,"pts":114,"opp_pts":119,"net":-5.10772005467021,"roll_net":-0.3198253521952239,"matchup":"at HOU","result":"L 114-119","net_s":"-5.1","roll_s":"-0.3"},{"game_no":21,"game_date":"2026-12-02","opp_abbr":"SA","home_away":"away","win":false,"pts":109,"opp_pts":120,"net":-11.136843970284872,"roll_net":-0.952904506300797,"matchup":"at SA","result":"L 109-120","net_s":"-11.1","roll_s":"-1.0"}],"data-42d8a64093ba7a4b546355006e7240ed":[{"game_no":21,"game_date":"2026-12-02","opp_abbr":"SA","home_away":"away","win":false,"pts":109,"opp_pts":120,"net":-11.136843970284872,"roll_net":-0.952904506300797,"matchup":"at SA","result":"L 109-120","net_s":"-11.1","roll_s":"-1.0","lbl":"-1.0"}]}},"dark":{"config":{"view":{"continuousWidth":300,"continuousHeight":300,"stroke":null},"axis":{"labelColor":"#8f8e97","titleColor":"#c5c4cc","gridColor":"#2a2a30","domainColor":"#3b3b42","tickColor":"#3b3b42","labelFontSize":11,"titleFontSize":11,"titleFontWeight":500,"gridWidth":1,"domainWidth":1,"labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titlePadding":8},"background":"#1b1b1f","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","legend":{"labelColor":"#c5c4cc","titleColor":"#c5c4cc","labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","labelFontSize":12,"symbolStrokeWidth":2},"padding":{"left":4,"right":12,"top":8,"bottom":4},"text":{"color":"#c5c4cc","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","fontSize":11},"title":{"color":"#f3f3f5","subtitleColor":"#c5c4cc","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","subtitleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","anchor":"start","fontSize":18,"fontWeight":600,"subtitleFontSize":12,"subtitlePadding":6,"offset":14}},"layer":[{"data":{"name":"data-ec984d218672496d7c49cceae0722ecf"},"mark":{"type":"rule","color":"#3b3b42"},"encoding":{"y":{"field":"z","type":"quantitative"}}},{"data":{"name":"data-5ceea245b79f599a9dc7e834dec64408"},"mark":{"type":"bar","cornerRadius":1,"opacity":0.55,"size":8},"encoding":{"color":{"field":"series","legend":{"direction":"horizontal","orient":"top-left","symbolType":"stroke","title":null},"scale":{"domain":["Single game","Last 10 games"],"range":["#8e8d98","#ee3d5a"]},"type":"nominal"},"tooltip":[{"field":"game_no","title":"Game","type":"quantitative"},{"field":"game_date","title":"Date","type":"nominal"},{"field":"matchup","title":"Opponent","type":"nominal"},{"field":"result","title":"Result","type":"nominal"},{"field":"net_s","title":"Net rating","type":"nominal"},{"field":"roll_s","title":"Last 10","type":"nominal"}],"x":{"axis":{"domain":false,"grid":false,"labelFlush":true,"tickMinStep":1},"field":"game_no","scale":{"domain":[0.5,21.5],"nice":false},"title":"Game","type":"quantitative"},"y":{"axis":{"domain":false,"labelExpr":"(datum.value > 0 ? '+' : '') + format(datum.value, 'd')","tickCount":5,"ticks":false},"field":"net","scale":{"domain":[-40,40]},"title":"Net rating (points per 100 possessions)","type":"quantitative"}},"transform":[{"calculate":"'Single game'","as":"series"}]},{"data":{"name":"data-5ceea245b79f599a9dc7e834dec64408"},"mark":{"type":"line","interpolate":"monotone","strokeWidth":2.5},"encoding":{"color":{"field":"series","legend":{"direction":"horizontal","orient":"top-left","symbolType":"stroke","title":null},"scale":{"domain":["Single game","Last 10 games"],"range":["#8e8d98","#ee3d5a"]},"type":"nominal"},"tooltip":[{"field":"game_no","title":"Game","type":"quantitative"},{"field":"game_date","title":"Date","type":"nominal"},{"field":"matchup","title":"Opponent","type":"nominal"},{"field":"result","title":"Result","type":"nominal"},{"field":"net_s","title":"Net rating","type":"nominal"},{"field":"roll_s","title":"Last 10","type":"nominal"}],"x":{"field":"game_no","type":"quantitative"},"y":{"field":"roll_net","type":"quantitative"}},"transform":[{"calculate":"'Last 10 games'","as":"series"}]},{"data":{"name":"data-42d8a64093ba7a4b546355006e7240ed"},"mark":{"type":"point","color":"#ee3d5a","filled":true,"size":70,"stroke":"#1b1b1f","strokeWidth":2},"encoding":{"x":{"field":"game_no","type":"quantitative"},"y":{"field":"roll_net","type":"quantitative"}}},{"data":{"name":"data-42d8a64093ba7a4b546355006e7240ed"},"mark":{"type":"text","align":"left","color":"#f3f3f5","dx":8,"fontSize":12,"fontWeight":600},"encoding":{"text":{"field":"lbl","type":"nominal"},"x":{"field":"game_no","type":"quantitative"},"y":{"field":"roll_net","type":"quantitative"}}}],"height":240,"width":"container","$schema":"https://vega.github.io/schema/vega-lite/v6.4.1.json","datasets":{"data-ec984d218672496d7c49cceae0722ecf":[{"z":0}],"data-5ceea245b79f599a9dc7e834dec64408":[{"game_no":1,"game_date":"2026-10-21","opp_abbr":"CHI","home_away":"home","win":true,"pts":135,"opp_pts":92,"net":39.604135762835696,"roll_net":39.604135762835696,"matchup":"vs CHI","result":"W 135-92","net_s":"+39.6","roll_s":"+39.6"},{"game_no":2,"game_date":"2026-10-23","opp_abbr":"WSH","home_away":"away","win":true,"pts":112,"opp_pts":102,"net":9.40419000136761,"roll_net":24.661474794889855,"matchup":"at WSH","result":"W 112-102","net_s":"+9.4","roll_s":"+24.7"},{"game_no":3,"game_date":"2026-10-25","opp_abbr":"MIN","home_away":"away","win":false,"pts":94,"opp_pts":117,"net":-22.934082818158032,"roll_net":9.517841396162666,"matchup":"at MIN","result":"L 94-117","net_s":"-22.9","roll_s":"+9.5"},{"game_no":4,"game_date":"2026-10-28","opp_abbr":"ORL","home_away":"home","win":true,"pts":129,"opp_pts":99,"net":29.161983902444007,"roll_net":14.351623123329318,"matchup":"vs ORL","result":"W 129-99","net_s":"+29.2","roll_s":"+14.4"},{"game_no":5,"game_date":"2026-10-30","opp_abbr":"ORL","home_away":"home","win":false,"pts":114,"opp_pts":121,"net":-7.906897030594166,"roll_net":10.46187225021464,"matchup":"vs ORL","result":"L 114-121","net_s":"-7.9","roll_s":"+10.5"},{"game_no":6,"game_date":"2026-11-01","opp_abbr":"LAL","home_away":"away","win":false,"pts":125,"opp_pts":131,"net":-5.661216661106096,"roll_net":7.672395023410957,"matchup":"at LAL","result":"L 125-131","net_s":"-5.7","roll_s":"+7.7"},{"game_no":7,"game_date":"2026-11-02","opp_abbr":"LAC","home_away":"away","win":true,"pts":125,"opp_pts":118,"net":6.841553056381954,"roll_net":7.553485832208125,"matchup":"at LAC","result":"W 125-118","net_s":"+6.8","roll_s":"+7.6"},{"game_no":8,"game_date":"2026-11-04","opp_abbr":"DEN","home_away":"away","win":false,"pts":109,"opp_pts":128,"net":-19.82625935877705,"roll_net":4.317074475630392,"matchup":"at DEN","result":"L 109-128","net_s":"-19.8","roll_s":"+4.3"},{"game_no":9,"game_date":"2026-11-06","opp_abbr":"MIL","home_away":"away","win":true,"pts":121,"opp_pts":107,"net":14.168043637210644,"roll_net":5.387290422218626,"matchup":"at MIL","result":"W 121-107","net_s":"+14.2","roll_s":"+5.4"},{"game_no":10,"game_date":"2026-11-09","opp_abbr":"MEM","home_away":"home","win":false,"pts":102,"opp_pts":118,"net":-17.518994849173538,"roll_net":3.297106512883545,"matchup":"vs MEM","result":"L 102-118","net_s":"-17.5","roll_s":"+3.3"},{"game_no":11,"game_date":"2026-11-11","opp_abbr":"BOS","home_away":"home","win":false,"pts":93,"opp_pts":98,"net":-5.416977014308117,"roll_net":-1.523452842976397,"matchup":"vs BOS","result":"L 93-98","net_s":"-5.4","roll_s":"-1.5"},{"game_no":12,"game_date":"2026-11-12","opp_abbr":"PHI","home_away":"away","win":false,"pts":112,"opp_pts":123,"net":-11.40509410677798,"roll_net":-3.693375861064766,"matchup":"at PHI","result":"L 112-123","net_s":"-11.4","roll_s":"-3.7"},{"game_no":13,"game_date":"2026-11-15","opp_abbr":"NY","home_away":"home","win":false,"pts":108,"opp_pts":112,"net":-3.87592838768893,"roll_net":-1.7388961877356621,"matchup":"vs NY","result":"L 108-112","net_s":"-3.9","roll_s":"-1.7"},{"game_no":14,"game_date":"2026-11-17","opp_abbr":"NY","home_away":"home","win":false,"pts":102,"opp_pts":111,"net":-10.69361071210777,"roll_net":-5.83990063494565,"matchup":"vs NY","result":"L 102-111","net_s":"-10.7","roll_s":"-5.8"},{"game_no":15,"game_date":"2026-11-18","opp_abbr":"WSH","home_away":"home","win":false,"pts":99,"opp_pts":103,"net":-4.329517739657746,"roll_net":-5.504896864588844,"matchup":"vs WSH","result":"L 99-103","net_s":"-4.3","roll_s":"-5.5"},{"game_no":16,"game_date":"2026-11-20","opp_abbr":"DET","home_away":"away","win":true,"pts":105,"opp_pts":102,"net":3.4308943371183034,"roll_net":-4.659853780694846,"matchup":"at DET","result":"W 105-102","net_s":"+3.4","roll_s":"-4.7"},{"game_no":17,"game_date":"2026-11-23","opp_abbr":"MIL","home_away":"home","win":false,"pts":111,"opp_pts":116,"net":-5.040056603712628,"roll_net":-5.950325904895749,"matchup":"vs MIL","result":"L 111-116","net_s":"-5.0","roll_s":"-6.0"},{"game_no":18,"game_date":"2026-11-27","opp_abbr":"BKN","home_away":"home","win":true,"pts":124,"opp_pts":100,"net":26.651484928536846,"roll_net":-1.3898634429758374,"matchup":"vs BKN","result":"W 124-100","net_s":"+26.7","roll_s":"-1.4"},{"game_no":19,"game_date":"2026-11-29","opp_abbr":"DEN","home_away":"home","win":true,"pts":118,"opp_pts":105,"net":13.695659388423891,"roll_net":-1.5030323424496856,"matchup":"vs DEN","result":"W 118-105","net_s":"+13.7","roll_s":"-1.5"},{"game_no":20,"game_date":"2026-12-01","opp_abbr":"HOU","home_away":"away","win":false,"pts":114,"opp_pts":119,"net":-5.10772005467021,"roll_net":-0.3198253521952239,"matchup":"at HOU","result":"L 114-119","net_s":"-5.1","roll_s":"-0.3"},{"game_no":21,"game_date":"2026-12-02","opp_abbr":"SA","home_away":"away","win":false,"pts":109,"opp_pts":120,"net":-11.136843970284872,"roll_net":-0.952904506300797,"matchup":"at SA","result":"L 109-120","net_s":"-11.1","roll_s":"-1.0"}],"data-42d8a64093ba7a4b546355006e7240ed":[{"game_no":21,"game_date":"2026-12-02","opp_abbr":"SA","home_away":"away","win":false,"pts":109,"opp_pts":120,"net":-11.136843970284872,"roll_net":-0.952904506300797,"matchup":"at SA","result":"L 109-120","net_s":"-11.1","roll_s":"-1.0","lbl":"-1.0"}]}}}</script>
+<script type="application/json" id="spec-league">{"light":{"config":{"view":{"continuousWidth":300,"continuousHeight":300,"stroke":null},"axis":{"labelColor":"#85848f","titleColor":"#55545c","gridColor":"#ebeaef","domainColor":"#c9c8d0","tickColor":"#c9c8d0","labelFontSize":11,"titleFontSize":11,"titleFontWeight":500,"gridWidth":1,"domainWidth":1,"labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titlePadding":8},"background":"#ffffff","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","legend":{"labelColor":"#55545c","titleColor":"#55545c","labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","labelFontSize":12,"symbolStrokeWidth":2},"padding":{"left":4,"right":12,"top":8,"bottom":4},"text":{"color":"#55545c","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","fontSize":11},"title":{"color":"#141417","subtitleColor":"#55545c","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","subtitleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","anchor":"start","fontSize":18,"fontWeight":600,"subtitleFontSize":12,"subtitlePadding":6,"offset":14}},"layer":[{"data":{"name":"data-9e117b75b900245c4edf4d1831d8e7ec"},"mark":{"type":"rule","color":"#c9c8d0"},"encoding":{"x":{"field":"v","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-bfc6c67d22e907c687e28a206ab66d69"},"mark":{"type":"rule","color":"#c9c8d0"},"encoding":{"y":{"field":"v","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-ed617b0ea00df40fc870ccceea94028d"},"mark":{"type":"text","align":"right","color":"#85848f","fontSize":11},"encoding":{"text":{"field":"t","type":"nominal"},"x":{"field":"ortg","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"drtg","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-5477933ef0340e14e8ddf73895944b39"},"mark":{"type":"point","color":"#8b8a95","filled":true,"opacity":0.9,"size":60,"stroke":"#ffffff","strokeWidth":2},"encoding":{"tooltip":[{"field":"team_abbr","title":"Team","type":"nominal"},{"field":"record","title":"Record","type":"nominal"},{"field":"o","title":"Offense","type":"nominal"},{"field":"dd","title":"Defense","type":"nominal"},{"field":"n","title":"Net","type":"nominal"}],"x":{"axis":{"domain":false,"ticks":false},"field":"ortg","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"title":"Offensive rating (points scored per 100 possessions) \u2192","type":"quantitative"},"y":{"axis":{"domain":false,"ticks":false},"field":"drtg","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"title":"Defensive rating (allowed per 100, flipped) \u2192","type":"quantitative"}}},{"data":{"name":"data-8ee38c6c2aab2eda3dc50f6e7832e339"},"mark":{"type":"point","color":"#CE1141","filled":true,"size":150,"stroke":"#ffffff","strokeWidth":2},"encoding":{"tooltip":[{"field":"team_abbr","title":"Team","type":"nominal"},{"field":"record","title":"Record","type":"nominal"},{"field":"o","title":"Offense","type":"nominal"},{"field":"dd","title":"Defense","type":"nominal"},{"field":"n","title":"Net","type":"nominal"}],"x":{"axis":{"domain":false,"ticks":false},"field":"ortg","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"title":"Offensive rating (points scored per 100 possessions) \u2192","type":"quantitative"},"y":{"axis":{"domain":false,"ticks":false},"field":"drtg","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"title":"Defensive rating (allowed per 100, flipped) \u2192","type":"quantitative"}}},{"data":{"name":"data-d88ed0829330b3edd34a3fb847bb1678"},"mark":{"type":"text","align":"left","baseline":"middle","color":"#85848f","fontSize":10},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-352eb69dd1e0d44b4526c0e6af9eb97b"},"mark":{"type":"text","align":"center","baseline":"middle","color":"#85848f","fontSize":10},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-c55704bf45b718ac7053657d71e930c4"},"mark":{"type":"text","align":"right","baseline":"middle","color":"#85848f","fontSize":10},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-41971e353c39148120e26e6b68d4c7f4"},"mark":{"type":"text","align":"center","baseline":"middle","color":"#141417","fontSize":13,"fontWeight":700},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}}],"height":460,"width":520,"$schema":"https://vega.github.io/schema/vega-lite/v6.4.1.json","datasets":{"data-9e117b75b900245c4edf4d1831d8e7ec":[{"v":114.24047860225369}],"data-bfc6c67d22e907c687e28a206ab66d69":[{"v":114.34214349262716}],"data-ed617b0ea00df40fc870ccceea94028d":[{"ortg":123.83893265149216,"drtg":104.42766805593939,"t":"Good offense, good defense"}],"data-5477933ef0340e14e8ddf73895944b39":[{"team_abbr":"ATL","w":13,"l":7,"ortg":113.21156694036995,"drtg":109.62301097569474,"net":3.5885559646752085,"ortg_rank":19,"drtg_rank":5,"net_rank":10,"is_team":false,"record":"13-7","o":"113.2 (#19)","dd":"109.6 (#5)","n":"+3.6 (#10)"},{"team_abbr":"BKN","w":5,"l":15,"ortg":112.38473900101614,"drtg":120.95905151335525,"net":-8.574312512339105,"ortg_rank":21,"drtg_rank":30,"net_rank":27,"is_team":false,"record":"5-15","o":"112.4 (#21)","dd":"121.0 (#30)","n":"-8.6 (#27)"},{"team_abbr":"BOS","w":13,"l":8,"ortg":116.0398470235186,"drtg":107.50312602777643,"net":8.536720995742172,"ortg_rank":9,"drtg_rank":2,"net_rank":4,"is_team":false,"record":"13-8","o":"116.0 (#9)","dd":"107.5 (#2)","n":"+8.5 (#4)"},{"team_abbr":"CHA","w":5,"l":14,"ortg":108.05421742263724,"drtg":116.71632323863489,"net":-8.662105815997649,"ortg_rank":29,"drtg_rank":23,"net_rank":28,"is_team":false,"record":"5-14","o":"108.1 (#29)","dd":"116.7 (#23)","n":"-8.7 (#28)"},{"team_abbr":"CHI","w":8,"l":12,"ortg":113.89580869467291,"drtg":118.98831260879413,"net":-5.092503914121224,"ortg_rank":17,"drtg_rank":27,"net_rank":22,"is_team":false,"record":"8-12","o":"113.9 (#17)","dd":"119.0 (#27)","n":"-5.1 (#22)"},{"team_abbr":"CLE","w":9,"l":12,"ortg":117.3245161766653,"drtg":118.0410747038029,"net":-0.7165585271376074,"ortg_rank":5,"drtg_rank":24,"net_rank":17,"is_team":false,"record":"9-12","o":"117.3 (#5)","dd":"118.0 (#24)","n":"-0.7 (#17)"},{"team_abbr":"DAL","w":12,"l":8,"ortg":113.57978959502228,"drtg":113.68097426281295,"net":-0.10118466779067603,"ortg_rank":18,"drtg_rank":12,"net_rank":15,"is_team":false,"record":"12-8","o":"113.6 (#18)","dd":"113.7 (#12)","n":"-0.1 (#15)"},{"team_abbr":"DEN","w":11,"l":8,"ortg":116.27664615976153,"drtg":116.54333571517382,"net":-0.2666895554122988,"ortg_rank":8,"drtg_rank":21,"net_rank":16,"is_team":false,"record":"11-8","o":"116.3 (#8)","dd":"116.5 (#21)","n":"-0.3 (#16)"},{"team_abbr":"DET","w":13,"l":7,"ortg":114.91268816022314,"drtg":108.97246007350928,"net":5.940228086713859,"ortg_rank":13,"drtg_rank":4,"net_rank":7,"is_team":false,"record":"13-7","o":"114.9 (#13)","dd":"109.0 (#4)","n":"+5.9 (#7)"},{"team_abbr":"GS","w":11,"l":10,"ortg":113.1415568886915,"drtg":114.06456658421969,"net":-0.9230096955281937,"ortg_rank":20,"drtg_rank":14,"net_rank":18,"is_team":false,"record":"11-10","o":"113.1 (#20)","dd":"114.1 (#14)","n":"-0.9 (#18)"},{"team_abbr":"HOU","w":17,"l":5,"ortg":122.63893265149215,"drtg":113.11815463627255,"net":9.520778015219605,"ortg_rank":1,"drtg_rank":11,"net_rank":3,"is_team":false,"record":"17-5","o":"122.6 (#1)","dd":"113.1 (#11)","n":"+9.5 (#3)"},{"team_abbr":"IND","w":7,"l":14,"ortg":111.31810195639149,"drtg":114.5516051315451,"net":-3.233503175153615,"ortg_rank":24,"drtg_rank":15,"net_rank":21,"is_team":false,"record":"7-14","o":"111.3 (#24)","dd":"114.6 (#15)","n":"-3.2 (#21)"},{"team_abbr":"LAC","w":5,"l":15,"ortg":110.6222651592153,"drtg":116.71435869712528,"net":-6.0920935379099745,"ortg_rank":27,"drtg_rank":22,"net_rank":23,"is_team":false,"record":"5-15","o":"110.6 (#27)","dd":"116.7 (#22)","n":"-6.1 (#23)"},{"team_abbr":"LAL","w":16,"l":5,"ortg":118.67653543830761,"drtg":112.87091609358812,"net":5.805619344719489,"ortg_rank":4,"drtg_rank":10,"net_rank":8,"is_team":false,"record":"16-5","o":"118.7 (#4)","dd":"112.9 (#10)","n":"+5.8 (#8)"},{"team_abbr":"MEM","w":15,"l":7,"ortg":119.9854888958943,"drtg":112.14724087756956,"net":7.838248018324748,"ortg_rank":2,"drtg_rank":8,"net_rank":5,"is_team":false,"record":"15-7","o":"120.0 (#2)","dd":"112.1 (#8)","n":"+7.8 (#5)"},{"team_abbr":"MIA","w":13,"l":7,"ortg":116.87270529785832,"drtg":115.59163854501502,"net":1.2810667528433015,"ortg_rank":7,"drtg_rank":19,"net_rank":13,"is_team":false,"record":"13-7","o":"116.9 (#7)","dd":"115.6 (#19)","n":"+1.3 (#13)"},{"team_abbr":"MIL","w":4,"l":18,"ortg":110.8853109408141,"drtg":120.59521838379328,"net":-9.709907442979187,"ortg_rank":26,"drtg_rank":29,"net_rank":29,"is_team":false,"record":"4-18","o":"110.9 (#26)","dd":"120.6 (#29)","n":"-9.7 (#29)"},{"team_abbr":"MIN","w":16,"l":6,"ortg":115.4540597035347,"drtg":105.47766805593939,"net":9.976391647595307,"ortg_rank":11,"drtg_rank":1,"net_rank":2,"is_team":false,"record":"16-6","o":"115.5 (#11)","dd":"105.5 (#1)","n":"+10.0 (#2)"},{"team_abbr":"NO","w":7,"l":15,"ortg":112.01212984355682,"drtg":118.54579782484299,"net":-6.533667981286172,"ortg_rank":22,"drtg_rank":26,"net_rank":24,"is_team":false,"record":"7-15","o":"112.0 (#22)","dd":"118.5 (#26)","n":"-6.5 (#24)"},{"team_abbr":"NY","w":12,"l":9,"ortg":114.4743556948182,"drtg":110.34870588037187,"net":4.125649814446334,"ortg_rank":15,"drtg_rank":6,"net_rank":9,"is_team":false,"record":"12-9","o":"114.5 (#15)","dd":"110.3 (#6)","n":"+4.1 (#9)"},{"team_abbr":"OKC","w":11,"l":10,"ortg":114.78733795881787,"drtg":112.36259486716561,"net":2.4247430916522603,"ortg_rank":14,"drtg_rank":9,"net_rank":11,"is_team":false,"record":"11-10","o":"114.8 (#14)","dd":"112.4 (#9)","n":"+2.4 (#11)"},{"team_abbr":"ORL","w":9,"l":10,"ortg":111.7296468436814,"drtg":114.5637647148382,"net":-2.8341178711568062,"ortg_rank":23,"drtg_rank":16,"net_rank":20,"is_team":false,"record":"9-10","o":"111.7 (#23)","dd":"114.6 (#16)","n":"-2.8 (#20)"},{"team_abbr":"PHI","w":17,"l":5,"ortg":115.3194317293992,"drtg":113.83919834980001,"net":1.4802333795991842,"ortg_rank":12,"drtg_rank":13,"net_rank":12,"is_team":false,"record":"17-5","o":"115.3 (#12)","dd":"113.8 (#13)","n":"+1.5 (#12)"},{"team_abbr":"PHX","w":9,"l":11,"ortg":114.34877430632724,"drtg":116.48994618366373,"net":-2.1411718773364896,"ortg_rank":16,"drtg_rank":20,"net_rank":19,"is_team":false,"record":"9-11","o":"114.3 (#16)","dd":"116.5 (#20)","n":"-2.1 (#19)"},{"team_abbr":"POR","w":14,"l":7,"ortg":116.9872055775076,"drtg":110.69085227814297,"net":6.296353299364625,"ortg_rank":6,"drtg_rank":7,"net_rank":6,"is_team":false,"record":"14-7","o":"117.0 (#6)","dd":"110.7 (#7)","n":"+6.3 (#6)"},{"team_abbr":"SA","w":18,"l":5,"ortg":118.88458664831755,"drtg":108.22110630402814,"net":10.663480344289411,"ortg_rank":3,"drtg_rank":3,"net_rank":1,"is_team":false,"record":"18-5","o":"118.9 (#3)","dd":"108.2 (#3)","n":"+10.7 (#1)"},{"team_abbr":"SAC","w":2,"l":18,"ortg":107.53051167732946,"drtg":120.56145203089967,"net":-13.030940353570216,"ortg_rank":30,"drtg_rank":28,"net_rank":30,"is_team":false,"record":"2-18","o":"107.5 (#30)","dd":"120.6 (#28)","n":"-13.0 (#30)"},{"team_abbr":"UTAH","w":5,"l":17,"ortg":108.75767476243746,"drtg":115.3781041665321,"net":-6.6204294040946365,"ortg_rank":28,"drtg_rank":18,"net_rank":25,"is_team":false,"record":"5-17","o":"108.8 (#28)","dd":"115.4 (#18)","n":"-6.6 (#25)"},{"team_abbr":"WSH","w":7,"l":14,"ortg":111.2397693214911,"drtg":118.1680302156432,"net":-6.928260894152103,"ortg_rank":25,"drtg_rank":25,"net_rank":26,"is_team":false,"record":"7-14","o":"111.2 (#25)","dd":"118.2 (#25)","n":"-6.9 (#26)"}],"data-8ee38c6c2aab2eda3dc50f6e7832e339":[{"team_abbr":"TOR","w":8,"l":13,"ortg":115.86815759784028,"drtg":114.93571583826426,"net":0.9324417595760224,"ortg_rank":10,"drtg_rank":17,"net_rank":14,"is_team":true,"record":"8-13","o":"115.9 (#10)","dd":"114.9 (#17)","n":"+0.9 (#14)"}],"data-d88ed0829330b3edd34a3fb847bb1678":[{"team_abbr":"ORL","is_team":false,"align":"left","lx":112.0082379355916,"ly":114.5637647148382}],"data-352eb69dd1e0d44b4526c0e6af9eb97b":[{"team_abbr":"ATL","is_team":false,"align":"center","lx":113.21156694036995,"ly":109.14088792897954},{"team_abbr":"BKN","is_team":false,"align":"center","lx":112.38473900101614,"ly":120.47692846664006},{"team_abbr":"BOS","is_team":false,"align":"center","lx":116.0398470235186,"ly":107.02100298106123},{"team_abbr":"CHA","is_team":false,"align":"center","lx":108.05421742263724,"ly":116.23420019191968},{"team_abbr":"CHI","is_team":false,"align":"center","lx":113.89580869467291,"ly":118.50618956207893},{"team_abbr":"CLE","is_team":false,"align":"center","lx":117.3245161766653,"ly":117.5589516570877},{"team_abbr":"DAL","is_team":false,"align":"center","lx":113.57978959502228,"ly":113.19885121609775},{"team_abbr":"DEN","is_team":false,"align":"center","lx":116.27664615976153,"ly":116.06121266845862},{"team_abbr":"DET","is_team":false,"align":"center","lx":114.91268816022314,"ly":108.49033702679408},{"team_abbr":"HOU","is_team":false,"align":"center","lx":122.63893265149215,"ly":112.63603158955735},{"team_abbr":"IND","is_team":false,"align":"center","lx":111.31810195639149,"ly":114.0694820848299},{"team_abbr":"LAC","is_team":false,"align":"center","lx":110.6222651592153,"ly":116.23223565041008},{"team_abbr":"LAL","is_team":false,"align":"center","lx":118.67653543830761,"ly":112.38879304687292},{"team_abbr":"MEM","is_team":false,"align":"center","lx":119.9854888958943,"ly":111.66511783085436},{"team_abbr":"MIA","is_team":false,"align":"center","lx":116.87270529785832,"ly":115.10951549829981},{"team_abbr":"MIL","is_team":false,"align":"center","lx":110.8853109408141,"ly":120.11309533707808},{"team_abbr":"MIN","is_team":false,"align":"center","lx":115.4540597035347,"ly":104.99554500922419},{"team_abbr":"NO","is_team":false,"align":"center","lx":112.01212984355682,"ly":118.06367477812779},{"team_abbr":"NY","is_team":false,"align":"center","lx":114.4743556948182,"ly":109.86658283365666},{"team_abbr":"OKC","is_team":false,"align":"center","lx":114.78733795881787,"ly":111.88047182045041},{"team_abbr":"PHI","is_team":false,"align":"center","lx":115.3194317293992,"ly":113.35707530308483},{"team_abbr":"PHX","is_team":false,"align":"center","lx":114.34877430632724,"ly":116.00782313694853},{"team_abbr":"POR","is_team":false,"align":"center","lx":116.9872055775076,"ly":110.20872923142777},{"team_abbr":"SA","is_team":false,"align":"center","lx":118.88458664831755,"ly":107.73898325731294},{"team_abbr":"SAC","is_team":false,"align":"center","lx":107.53051167732946,"ly":120.07932898418449},{"team_abbr":"UTAH","is_team":false,"align":"center","lx":108.75767476243746,"ly":114.8959811198169},{"team_abbr":"WSH","is_team":false,"align":"center","lx":111.2397693214911,"ly":117.685907168928}],"data-c55704bf45b718ac7053657d71e930c4":[{"team_abbr":"GS","is_team":false,"align":"right","lx":112.8629657967813,"ly":114.06456658421969}],"data-41971e353c39148120e26e6b68d4c7f4":[{"team_abbr":"TOR","is_team":true,"align":"center","lx":115.86815759784028,"ly":114.45359279154906}]}},"dark":{"config":{"view":{"continuousWidth":300,"continuousHeight":300,"stroke":null},"axis":{"labelColor":"#8f8e97","titleColor":"#c5c4cc","gridColor":"#2a2a30","domainColor":"#3b3b42","tickColor":"#3b3b42","labelFontSize":11,"titleFontSize":11,"titleFontWeight":500,"gridWidth":1,"domainWidth":1,"labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titlePadding":8},"background":"#1b1b1f","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","legend":{"labelColor":"#c5c4cc","titleColor":"#c5c4cc","labelFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","titleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","labelFontSize":12,"symbolStrokeWidth":2},"padding":{"left":4,"right":12,"top":8,"bottom":4},"text":{"color":"#c5c4cc","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","fontSize":11},"title":{"color":"#f3f3f5","subtitleColor":"#c5c4cc","font":"Barlow, 'Helvetica Neue', Arial, sans-serif","subtitleFont":"Barlow, 'Helvetica Neue', Arial, sans-serif","anchor":"start","fontSize":18,"fontWeight":600,"subtitleFontSize":12,"subtitlePadding":6,"offset":14}},"layer":[{"data":{"name":"data-9e117b75b900245c4edf4d1831d8e7ec"},"mark":{"type":"rule","color":"#3b3b42"},"encoding":{"x":{"field":"v","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-bfc6c67d22e907c687e28a206ab66d69"},"mark":{"type":"rule","color":"#3b3b42"},"encoding":{"y":{"field":"v","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-ed617b0ea00df40fc870ccceea94028d"},"mark":{"type":"text","align":"right","color":"#8f8e97","fontSize":11},"encoding":{"text":{"field":"t","type":"nominal"},"x":{"field":"ortg","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"drtg","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-5477933ef0340e14e8ddf73895944b39"},"mark":{"type":"point","color":"#8e8d98","filled":true,"opacity":0.9,"size":60,"stroke":"#1b1b1f","strokeWidth":2},"encoding":{"tooltip":[{"field":"team_abbr","title":"Team","type":"nominal"},{"field":"record","title":"Record","type":"nominal"},{"field":"o","title":"Offense","type":"nominal"},{"field":"dd","title":"Defense","type":"nominal"},{"field":"n","title":"Net","type":"nominal"}],"x":{"axis":{"domain":false,"ticks":false},"field":"ortg","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"title":"Offensive rating (points scored per 100 possessions) \u2192","type":"quantitative"},"y":{"axis":{"domain":false,"ticks":false},"field":"drtg","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"title":"Defensive rating (allowed per 100, flipped) \u2192","type":"quantitative"}}},{"data":{"name":"data-8ee38c6c2aab2eda3dc50f6e7832e339"},"mark":{"type":"point","color":"#ee3d5a","filled":true,"size":150,"stroke":"#1b1b1f","strokeWidth":2},"encoding":{"tooltip":[{"field":"team_abbr","title":"Team","type":"nominal"},{"field":"record","title":"Record","type":"nominal"},{"field":"o","title":"Offense","type":"nominal"},{"field":"dd","title":"Defense","type":"nominal"},{"field":"n","title":"Net","type":"nominal"}],"x":{"axis":{"domain":false,"ticks":false},"field":"ortg","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"title":"Offensive rating (points scored per 100 possessions) \u2192","type":"quantitative"},"y":{"axis":{"domain":false,"ticks":false},"field":"drtg","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"title":"Defensive rating (allowed per 100, flipped) \u2192","type":"quantitative"}}},{"data":{"name":"data-d88ed0829330b3edd34a3fb847bb1678"},"mark":{"type":"text","align":"left","baseline":"middle","color":"#8f8e97","fontSize":10},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-352eb69dd1e0d44b4526c0e6af9eb97b"},"mark":{"type":"text","align":"center","baseline":"middle","color":"#8f8e97","fontSize":10},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-c55704bf45b718ac7053657d71e930c4"},"mark":{"type":"text","align":"right","baseline":"middle","color":"#8f8e97","fontSize":10},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}},{"data":{"name":"data-41971e353c39148120e26e6b68d4c7f4"},"mark":{"type":"text","align":"center","baseline":"middle","color":"#f3f3f5","fontSize":13,"fontWeight":700},"encoding":{"text":{"field":"team_abbr","type":"nominal"},"x":{"field":"lx","scale":{"domain":[106.03051167732946,124.13893265149215],"nice":false,"zero":false},"type":"quantitative"},"y":{"field":"ly","scale":{"domain":[122.45905151335525,103.97766805593939],"nice":false,"zero":false},"type":"quantitative"}}}],"height":460,"width":520,"$schema":"https://vega.github.io/schema/vega-lite/v6.4.1.json","datasets":{"data-9e117b75b900245c4edf4d1831d8e7ec":[{"v":114.24047860225369}],"data-bfc6c67d22e907c687e28a206ab66d69":[{"v":114.34214349262716}],"data-ed617b0ea00df40fc870ccceea94028d":[{"ortg":123.83893265149216,"drtg":104.42766805593939,"t":"Good offense, good defense"}],"data-5477933ef0340e14e8ddf73895944b39":[{"team_abbr":"ATL","w":13,"l":7,"ortg":113.21156694036995,"drtg":109.62301097569474,"net":3.5885559646752085,"ortg_rank":19,"drtg_rank":5,"net_rank":10,"is_team":false,"record":"13-7","o":"113.2 (#19)","dd":"109.6 (#5)","n":"+3.6 (#10)"},{"team_abbr":"BKN","w":5,"l":15,"ortg":112.38473900101614,"drtg":120.95905151335525,"net":-8.574312512339105,"ortg_rank":21,"drtg_rank":30,"net_rank":27,"is_team":false,"record":"5-15","o":"112.4 (#21)","dd":"121.0 (#30)","n":"-8.6 (#27)"},{"team_abbr":"BOS","w":13,"l":8,"ortg":116.0398470235186,"drtg":107.50312602777643,"net":8.536720995742172,"ortg_rank":9,"drtg_rank":2,"net_rank":4,"is_team":false,"record":"13-8","o":"116.0 (#9)","dd":"107.5 (#2)","n":"+8.5 (#4)"},{"team_abbr":"CHA","w":5,"l":14,"ortg":108.05421742263724,"drtg":116.71632323863489,"net":-8.662105815997649,"ortg_rank":29,"drtg_rank":23,"net_rank":28,"is_team":false,"record":"5-14","o":"108.1 (#29)","dd":"116.7 (#23)","n":"-8.7 (#28)"},{"team_abbr":"CHI","w":8,"l":12,"ortg":113.89580869467291,"drtg":118.98831260879413,"net":-5.092503914121224,"ortg_rank":17,"drtg_rank":27,"net_rank":22,"is_team":false,"record":"8-12","o":"113.9 (#17)","dd":"119.0 (#27)","n":"-5.1 (#22)"},{"team_abbr":"CLE","w":9,"l":12,"ortg":117.3245161766653,"drtg":118.0410747038029,"net":-0.7165585271376074,"ortg_rank":5,"drtg_rank":24,"net_rank":17,"is_team":false,"record":"9-12","o":"117.3 (#5)","dd":"118.0 (#24)","n":"-0.7 (#17)"},{"team_abbr":"DAL","w":12,"l":8,"ortg":113.57978959502228,"drtg":113.68097426281295,"net":-0.10118466779067603,"ortg_rank":18,"drtg_rank":12,"net_rank":15,"is_team":false,"record":"12-8","o":"113.6 (#18)","dd":"113.7 (#12)","n":"-0.1 (#15)"},{"team_abbr":"DEN","w":11,"l":8,"ortg":116.27664615976153,"drtg":116.54333571517382,"net":-0.2666895554122988,"ortg_rank":8,"drtg_rank":21,"net_rank":16,"is_team":false,"record":"11-8","o":"116.3 (#8)","dd":"116.5 (#21)","n":"-0.3 (#16)"},{"team_abbr":"DET","w":13,"l":7,"ortg":114.91268816022314,"drtg":108.97246007350928,"net":5.940228086713859,"ortg_rank":13,"drtg_rank":4,"net_rank":7,"is_team":false,"record":"13-7","o":"114.9 (#13)","dd":"109.0 (#4)","n":"+5.9 (#7)"},{"team_abbr":"GS","w":11,"l":10,"ortg":113.1415568886915,"drtg":114.06456658421969,"net":-0.9230096955281937,"ortg_rank":20,"drtg_rank":14,"net_rank":18,"is_team":false,"record":"11-10","o":"113.1 (#20)","dd":"114.1 (#14)","n":"-0.9 (#18)"},{"team_abbr":"HOU","w":17,"l":5,"ortg":122.63893265149215,"drtg":113.11815463627255,"net":9.520778015219605,"ortg_rank":1,"drtg_rank":11,"net_rank":3,"is_team":false,"record":"17-5","o":"122.6 (#1)","dd":"113.1 (#11)","n":"+9.5 (#3)"},{"team_abbr":"IND","w":7,"l":14,"ortg":111.31810195639149,"drtg":114.5516051315451,"net":-3.233503175153615,"ortg_rank":24,"drtg_rank":15,"net_rank":21,"is_team":false,"record":"7-14","o":"111.3 (#24)","dd":"114.6 (#15)","n":"-3.2 (#21)"},{"team_abbr":"LAC","w":5,"l":15,"ortg":110.6222651592153,"drtg":116.71435869712528,"net":-6.0920935379099745,"ortg_rank":27,"drtg_rank":22,"net_rank":23,"is_team":false,"record":"5-15","o":"110.6 (#27)","dd":"116.7 (#22)","n":"-6.1 (#23)"},{"team_abbr":"LAL","w":16,"l":5,"ortg":118.67653543830761,"drtg":112.87091609358812,"net":5.805619344719489,"ortg_rank":4,"drtg_rank":10,"net_rank":8,"is_team":false,"record":"16-5","o":"118.7 (#4)","dd":"112.9 (#10)","n":"+5.8 (#8)"},{"team_abbr":"MEM","w":15,"l":7,"ortg":119.9854888958943,"drtg":112.14724087756956,"net":7.838248018324748,"ortg_rank":2,"drtg_rank":8,"net_rank":5,"is_team":false,"record":"15-7","o":"120.0 (#2)","dd":"112.1 (#8)","n":"+7.8 (#5)"},{"team_abbr":"MIA","w":13,"l":7,"ortg":116.87270529785832,"drtg":115.59163854501502,"net":1.2810667528433015,"ortg_rank":7,"drtg_rank":19,"net_rank":13,"is_team":false,"record":"13-7","o":"116.9 (#7)","dd":"115.6 (#19)","n":"+1.3 (#13)"},{"team_abbr":"MIL","w":4,"l":18,"ortg":110.8853109408141,"drtg":120.59521838379328,"net":-9.709907442979187,"ortg_rank":26,"drtg_rank":29,"net_rank":29,"is_team":false,"record":"4-18","o":"110.9 (#26)","dd":"120.6 (#29)","n":"-9.7 (#29)"},{"team_abbr":"MIN","w":16,"l":6,"ortg":115.4540597035347,"drtg":105.47766805593939,"net":9.976391647595307,"ortg_rank":11,"drtg_rank":1,"net_rank":2,"is_team":false,"record":"16-6","o":"115.5 (#11)","dd":"105.5 (#1)","n":"+10.0 (#2)"},{"team_abbr":"NO","w":7,"l":15,"ortg":112.01212984355682,"drtg":118.54579782484299,"net":-6.533667981286172,"ortg_rank":22,"drtg_rank":26,"net_rank":24,"is_team":false,"record":"7-15","o":"112.0 (#22)","dd":"118.5 (#26)","n":"-6.5 (#24)"},{"team_abbr":"NY","w":12,"l":9,"ortg":114.4743556948182,"drtg":110.34870588037187,"net":4.125649814446334,"ortg_rank":15,"drtg_rank":6,"net_rank":9,"is_team":false,"record":"12-9","o":"114.5 (#15)","dd":"110.3 (#6)","n":"+4.1 (#9)"},{"team_abbr":"OKC","w":11,"l":10,"ortg":114.78733795881787,"drtg":112.36259486716561,"net":2.4247430916522603,"ortg_rank":14,"drtg_rank":9,"net_rank":11,"is_team":false,"record":"11-10","o":"114.8 (#14)","dd":"112.4 (#9)","n":"+2.4 (#11)"},{"team_abbr":"ORL","w":9,"l":10,"ortg":111.7296468436814,"drtg":114.5637647148382,"net":-2.8341178711568062,"ortg_rank":23,"drtg_rank":16,"net_rank":20,"is_team":false,"record":"9-10","o":"111.7 (#23)","dd":"114.6 (#16)","n":"-2.8 (#20)"},{"team_abbr":"PHI","w":17,"l":5,"ortg":115.3194317293992,"drtg":113.83919834980001,"net":1.4802333795991842,"ortg_rank":12,"drtg_rank":13,"net_rank":12,"is_team":false,"record":"17-5","o":"115.3 (#12)","dd":"113.8 (#13)","n":"+1.5 (#12)"},{"team_abbr":"PHX","w":9,"l":11,"ortg":114.34877430632724,"drtg":116.48994618366373,"net":-2.1411718773364896,"ortg_rank":16,"drtg_rank":20,"net_rank":19,"is_team":false,"record":"9-11","o":"114.3 (#16)","dd":"116.5 (#20)","n":"-2.1 (#19)"},{"team_abbr":"POR","w":14,"l":7,"ortg":116.9872055775076,"drtg":110.69085227814297,"net":6.296353299364625,"ortg_rank":6,"drtg_rank":7,"net_rank":6,"is_team":false,"record":"14-7","o":"117.0 (#6)","dd":"110.7 (#7)","n":"+6.3 (#6)"},{"team_abbr":"SA","w":18,"l":5,"ortg":118.88458664831755,"drtg":108.22110630402814,"net":10.663480344289411,"ortg_rank":3,"drtg_rank":3,"net_rank":1,"is_team":false,"record":"18-5","o":"118.9 (#3)","dd":"108.2 (#3)","n":"+10.7 (#1)"},{"team_abbr":"SAC","w":2,"l":18,"ortg":107.53051167732946,"drtg":120.56145203089967,"net":-13.030940353570216,"ortg_rank":30,"drtg_rank":28,"net_rank":30,"is_team":false,"record":"2-18","o":"107.5 (#30)","dd":"120.6 (#28)","n":"-13.0 (#30)"},{"team_abbr":"UTAH","w":5,"l":17,"ortg":108.75767476243746,"drtg":115.3781041665321,"net":-6.6204294040946365,"ortg_rank":28,"drtg_rank":18,"net_rank":25,"is_team":false,"record":"5-17","o":"108.8 (#28)","dd":"115.4 (#18)","n":"-6.6 (#25)"},{"team_abbr":"WSH","w":7,"l":14,"ortg":111.2397693214911,"drtg":118.1680302156432,"net":-6.928260894152103,"ortg_rank":25,"drtg_rank":25,"net_rank":26,"is_team":false,"record":"7-14","o":"111.2 (#25)","dd":"118.2 (#25)","n":"-6.9 (#26)"}],"data-8ee38c6c2aab2eda3dc50f6e7832e339":[{"team_abbr":"TOR","w":8,"l":13,"ortg":115.86815759784028,"drtg":114.93571583826426,"net":0.9324417595760224,"ortg_rank":10,"drtg_rank":17,"net_rank":14,"is_team":true,"record":"8-13","o":"115.9 (#10)","dd":"114.9 (#17)","n":"+0.9 (#14)"}],"data-d88ed0829330b3edd34a3fb847bb1678":[{"team_abbr":"ORL","is_team":false,"align":"left","lx":112.0082379355916,"ly":114.5637647148382}],"data-352eb69dd1e0d44b4526c0e6af9eb97b":[{"team_abbr":"ATL","is_team":false,"align":"center","lx":113.21156694036995,"ly":109.14088792897954},{"team_abbr":"BKN","is_team":false,"align":"center","lx":112.38473900101614,"ly":120.47692846664006},{"team_abbr":"BOS","is_team":false,"align":"center","lx":116.0398470235186,"ly":107.02100298106123},{"team_abbr":"CHA","is_team":false,"align":"center","lx":108.05421742263724,"ly":116.23420019191968},{"team_abbr":"CHI","is_team":false,"align":"center","lx":113.89580869467291,"ly":118.50618956207893},{"team_abbr":"CLE","is_team":false,"align":"center","lx":117.3245161766653,"ly":117.5589516570877},{"team_abbr":"DAL","is_team":false,"align":"center","lx":113.57978959502228,"ly":113.19885121609775},{"team_abbr":"DEN","is_team":false,"align":"center","lx":116.27664615976153,"ly":116.06121266845862},{"team_abbr":"DET","is_team":false,"align":"center","lx":114.91268816022314,"ly":108.49033702679408},{"team_abbr":"HOU","is_team":false,"align":"center","lx":122.63893265149215,"ly":112.63603158955735},{"team_abbr":"IND","is_team":false,"align":"center","lx":111.31810195639149,"ly":114.0694820848299},{"team_abbr":"LAC","is_team":false,"align":"center","lx":110.6222651592153,"ly":116.23223565041008},{"team_abbr":"LAL","is_team":false,"align":"center","lx":118.67653543830761,"ly":112.38879304687292},{"team_abbr":"MEM","is_team":false,"align":"center","lx":119.9854888958943,"ly":111.66511783085436},{"team_abbr":"MIA","is_team":false,"align":"center","lx":116.87270529785832,"ly":115.10951549829981},{"team_abbr":"MIL","is_team":false,"align":"center","lx":110.8853109408141,"ly":120.11309533707808},{"team_abbr":"MIN","is_team":false,"align":"center","lx":115.4540597035347,"ly":104.99554500922419},{"team_abbr":"NO","is_team":false,"align":"center","lx":112.01212984355682,"ly":118.06367477812779},{"team_abbr":"NY","is_team":false,"align":"center","lx":114.4743556948182,"ly":109.86658283365666},{"team_abbr":"OKC","is_team":false,"align":"center","lx":114.78733795881787,"ly":111.88047182045041},{"team_abbr":"PHI","is_team":false,"align":"center","lx":115.3194317293992,"ly":113.35707530308483},{"team_abbr":"PHX","is_team":false,"align":"center","lx":114.34877430632724,"ly":116.00782313694853},{"team_abbr":"POR","is_team":false,"align":"center","lx":116.9872055775076,"ly":110.20872923142777},{"team_abbr":"SA","is_team":false,"align":"center","lx":118.88458664831755,"ly":107.73898325731294},{"team_abbr":"SAC","is_team":false,"align":"center","lx":107.53051167732946,"ly":120.07932898418449},{"team_abbr":"UTAH","is_team":false,"align":"center","lx":108.75767476243746,"ly":114.8959811198169},{"team_abbr":"WSH","is_team":false,"align":"center","lx":111.2397693214911,"ly":117.685907168928}],"data-c55704bf45b718ac7053657d71e930c4":[{"team_abbr":"GS","is_team":false,"align":"right","lx":112.8629657967813,"ly":114.06456658421969}],"data-41971e353c39148120e26e6b68d4c7f4":[{"team_abbr":"TOR","is_team":true,"align":"center","lx":115.86815759784028,"ly":114.45359279154906}]}}}</script>
+<script src="vega-bundle.js" onerror="window.__chartLibBlocked = true"></script><script>
+(function () {
+  // Each chart ships a light and a dark version; show the one matching the viewer's theme.
+  function theme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark" || t === "light") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  var shown = null;
+  function render() {
+    var th = theme();
+    if (th === shown) return;
+    shown = th;
+    var charts = document.querySelectorAll("[data-spec]");
+    for (var i = 0; i < charts.length; i++) {
+      (function (el) {
+        var src = document.getElementById("spec-" + el.getAttribute("data-spec"));
+        if (!src) return;
+        if (!window.vegaEmbed) {
+          el.innerHTML = '<p class="fallback">The chart library didn\'t load' + (window.__chartLibBlocked ? ' (vega-bundle.js is missing from this page\'s folder)' : '') + '. Re-run the command that built this page, for example <code>python run.py demo</code>, to recreate it. The PNG versions are linked at the bottom of the page.</p>';
+          return;
+        }
+        var spec = JSON.parse(src.textContent)[th];
+        window.vegaEmbed(el, spec, { actions: false, renderer: "svg", tooltip: { theme: th } })
+          .catch(function (e) { el.innerHTML = '<p class="fallback">Chart failed to render: ' + e.message + "</p>"; });
+      })(charts[i]);
+    }
+  }
+  render();
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(render);
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
 </body>
 </html>

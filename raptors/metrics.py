@@ -100,8 +100,9 @@ def fit_four_factors(tg: pd.DataFrame) -> dict:
     ok = X.notna().all(axis=1) & y.notna()
     A = np.column_stack([np.ones(ok.sum()), X[ok].values])
     coef, *_ = np.linalg.lstsq(A, y[ok].values, rcond=None)
-    pred = A @ coef
-    r2 = 1 - ((y[ok].values - pred) ** 2).sum() / ((y[ok].values - y[ok].mean()) ** 2).sum()
+    observed = y[ok].to_numpy()
+    total_variation = ((observed - observed.mean()) ** 2).sum() if len(observed) else 0
+    r2 = 1 - ((observed - A @ coef) ** 2).sum() / total_variation if total_variation else np.nan
     return {"intercept": coef[0], "coef": dict(zip(X.columns, coef[1:])), "r2": r2, "n": int(ok.sum())}
 
 

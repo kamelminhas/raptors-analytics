@@ -85,11 +85,11 @@ def cmd_rebuild(args) -> None:
     wb = R.load_workbench(args.season, refresh=args.refresh)
     games = wb.tg[wb.tg["team_abbr"] == config.TEAM].sort_values("game_date")
     say(f"Re-rendering {len(games)} game reports…")
+    slugs = [R.slug_for(row) for _, row in games.iterrows()]
     for i, gid in enumerate(games["game_id"], 1):
-        R.build_game_report(wb, int(gid))
+        R.build_game_report(wb, int(gid), report_slugs=slugs)
         if i % 10 == 0:
             say(f"  · {i}/{len(games)}")
-    # a second pass so every report's previous/next links point at existing files
     out = R.build_season_page(wb)
     R.build_index()
     open_file(out, args)
