@@ -1,5 +1,7 @@
 # Raptors Analytics
 
+[Explore the interactive margin lab](https://kamelminhas.github.io/raptors-analytics/2026-27/margins/) · 28 regular-season games through December 20, 2026. Filter by venue or remove one game to see how the scoring margin changes. The [scores and analysis script](docs/2026-27/margins/) are separate from the full game reports through December 2.
+
 Game-by-game analysis of the Toronto Raptors' 2026-27 season. After every game, one command pulls the data and builds a report:
 
 - **Efficiency:** points scored and allowed per 100 possessions, vs. the season average.
